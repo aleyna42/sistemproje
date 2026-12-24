@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Depo Sorumlusu Paneli</title>
+  <link rel="stylesheet" href="sorumlu.css" />
+  <link rel="stylesheet" href="ortak.css" />
+  <style>
+    /* Personel ekranina benzer sabit alt menu (kayarak ilerlemez) */
+    body.s-personel-tarz {
+      padding-bottom: 84px;
+    }
+    .s-ara-kutu {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .s-ara-kutu input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .s-ara-kutu button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .s-filtreler {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .s-filtreler button {
+      padding: 6px 14px;
+      border: 1px solid #4a1026;
+      border-radius: 999px;
+      background: transparent;
+      color: #4a1026;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .s-filtreler button.aktif {
+      background: #4a1026;
+      color: #fdf2f5;
+    }
+  </style>
+</head>
+<body class="s-personel-tarz">
+  <div class="s-telefon">
+    <header class="s-ust">
+      <div>
+        <h1>Depo Sorumlusu Paneli</h1>
+        <small id="s-kullanici"></small>
+      </div>
+      <button id="s-cikis" class="s-cikis">Çıkış</button>
+    </header>
+
+    <section id="s-ozet" class="s-ozet"></section>
+
+    <main class="s-icerik">
+      <section id="bolum-genel" class="s-bolum aktif">
+        <h2>Genel Bakış</h2>
+        <div id="s-genel"></div>
+      </section>
+
+      <section id="bolum-ara" class="s-bolum">
+        <h2>Ürün Ara ve Stok Sorgula</h2>
+        <div class="s-ara-kutu">
+          <input id="s-ara-input" type="text" placeholder="Ürün kodu veya adı yazın (örn. KRM-001, Nemlendirici)..." />
+          <button id="s-ara-temizle" type="button">Temizle</button>
+        </div>
+        <div id="s-ara-sonuc"></div>
+      </section>
+
+      <section id="bolum-stok" class="s-bolum">
+        <h2>Stok ve Sayım Düzeltme</h2>
+        <form id="duzelt-form" class="s-form">
+          <div class="s-alan">
+            <label for="d-stok-ara">Stok / Parti Kaydı</label>
+            <input id="d-stok-ara" type="text" autocapitalize="none" placeholder="Ürün adı, kodu veya parti yazın" />
+            <input id="d-stok" type="hidden" />
+          </div>
+          <label>Yeni Miktar
+            <input id="d-miktar" type="number" min="0" step="1" required />
+          </label>
+          <fieldset id="d-neden" class="neden-secim">
+            <legend>Düzeltme Nedeni</legend>
+            <label class="neden-secenek"><input type="radio" name="d-neden" value="Sayım farkı" /><span>Sayım farkı</span></label>
+            <label class="neden-secenek"><input type="radio" name="d-neden" value="Hasarlı / kırık ürün" /><span>Hasarlı / kırık ürün</span></label>
+            <label class="neden-secenek"><input type="radio" name="d-neden" value="Kayıp ürün" /><span>Kayıp ürün</span></label>
+            <label class="neden-secenek"><input type="radio" name="d-neden" value="Hatalı giriş/çıkış kaydı" /><span>Hatalı kayıt</span></label>
+            <label class="neden-secenek"><input type="radio" name="d-neden" value="SKT'si geçmiş ürün" /><span>SKT'si geçmiş</span></label>
+            <label class="neden-secenek"><input type="radio" name="d-neden" value="Müşteri iadesi" /><span>Müşteri iadesi</span></label>
+          </fieldset>
+          <button type="submit" class="s-onay">Stok Düzeltmesini Kaydet</button>
+          <div id="d-mesaj" class="s-mesaj" role="status" aria-live="polite"></div>
+        </form>
+        <div id="s-stok"></div>
+      </section>
+
+      <section id="bolum-transfer" class="s-bolum">
+        <h2>Transfer Onayı</h2>
+        <div id="s-transfer"></div>
+      </section>
+
+      <section id="bolum-skt" class="s-bolum">
+        <h2>Kritik Stok ve SKT Uyarıları</h2>
+        <div id="s-skt"></div>
+      </section>
+
+      <section id="bolum-hata" class="s-bolum">
+        <h2>İşlem ve Denetim Kayıtları</h2>
+        <div class="s-filtreler" role="tablist" aria-label="Kayıt filtresi">
+          <button type="button" class="aktif" data-kayit-filtre="tumu">Tümü</button>
+          <button type="button" data-kayit-filtre="personel">Personel</button>
+          <button type="button" data-kayit-filtre="sorumlu">Sorumlu</button>
+        </div>
+        <div id="s-hata"></div>
+      </section>
+    </main>
+
+    <nav class="s-alt-nav">
+      <button type="button" data-bolum="genel" class="aktif">
+        <svg class="s-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Genel</span>
+      </button>
+
+      <button type="button" data-bolum="ara">
+        <svg class="s-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span>Ürün Ara</span>
+      </button>
+
+      <button type="button" data-bolum="stok">
+        <svg class="s-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+          <path d="m3.3 7 8.7 5 8.7-5"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>Stok/Sayım</span>
+      </button>
+
+      <button type="button" data-bolum="transfer">
+        <svg class="s-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 7h12l-3-3"></path>
+          <path d="M16 17H4l3 3"></path>
+        </svg>
+        <span>Transfer</span>
+      </button>
+
+      <button type="button" data-bolum="skt">
+        <svg class="s-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        <span>SKT/Kritik</span>
+      </button>
+
+      <button type="button" data-bolum="hata">
+        <svg class="s-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          <path d="M9 12h6"></path>
+          <path d="M9 16h6"></path>
+        </svg>
+        <span>Kayıtlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="ortak.js"></script>
+  <script src="sorumlu.js"></script>
+</body>
+</html>
