@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b03060">
+  <title>Kozmetik Deposu - Depo Personeli</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ortak.css">
+  <link rel="stylesheet" href="personel.css">
+</head>
+<body>
+  <div class="telefon">
+
+    <!-- DEPO PERSONELİ EKRANI -->
+    <section id="personel-ekrani" class="ekran aktif">
+      <header class="ust-bar">
+        <div class="ust-sol">
+          <button type="button" id="p-geri" class="btn-geri" aria-label="Geri" hidden>←</button>
+          <div>
+            <strong>Depo Personeli</strong>
+            <small id="p-kullanici"></small>
+          </div>
+        </div>
+        <button type="button" id="p-cikis" class="btn-cikis">Çıkış</button>
+      </header>
+
+      <main class="p-icerik">
+
+        <!-- ÜRÜN ARA -->
+        <!-- ANA SAYFA -->
+        <div id="sekme-ana" class="sekme aktif">
+          <div id="ana-icerik"></div>
+        </div>
+
+        <div id="sekme-ara" class="sekme">
+          <h2>Ürün ara</h2>
+          <div id="a-uyarilar"></div>
+          <form id="a-form" novalidate autocomplete="off">
+            <label for="a-q">Ürün kodu veya adı</label>
+            <input type="text" id="a-q" autocapitalize="none">
+            <p id="a-mesaj" class="mesaj"></p>
+            <button type="submit" class="btn-ana">Ara</button>
+          </form>
+          <div id="a-sonuc"></div>
+        </div>
+
+        <!-- STOK GİRİŞ -->
+        <div id="sekme-giris" class="sekme">
+          <h2>Stok giriş</h2>
+          <form id="g-form" novalidate autocomplete="off">
+            <label for="g-kod">Ürün kodu veya adı</label>
+            <input type="text" id="g-kod" autocapitalize="none" placeholder="Kodun veya adın bir kısmını yazın">
+            <label for="g-parti">Parti</label>
+            <select id="g-parti"></select>
+            <div id="g-parti-yeni-alan" hidden>
+              <label for="g-parti-yeni">Yeni parti no</label>
+              <input type="text" id="g-parti-yeni" autocapitalize="none" placeholder="Ambalajdaki parti numarası">
+            </div>
+            <label for="g-depo">Depo</label>
+            <select id="g-depo"></select>
+            <label for="g-raf">Raf</label>
+            <select id="g-raf"></select>
+            <label for="g-miktar">Miktar</label>
+            <input type="text" id="g-miktar" inputmode="decimal">
+            <label for="g-skt">Son kullanma tarihi (SKT)</label>
+            <input type="date" id="g-skt">
+            <p id="g-skt-ipucu" class="alan-ipucu" aria-live="polite"></p>
+            <p id="g-mesaj" class="mesaj"></p>
+            <button type="submit" class="btn-ana">Girişi kaydet</button>
+          </form>
+        </div>
+
+        <!-- STOK ÇIKIŞ -->
+        <div id="sekme-cikis" class="sekme">
+          <h2>Stok çıkış</h2>
+          <form id="c-form" novalidate autocomplete="off">
+            <label for="c-kod">Ürün kodu veya adı</label>
+            <input type="text" id="c-kod" autocapitalize="none" placeholder="Kodun veya adın bir kısmını yazın">
+            <label for="c-parti">Parti</label>
+            <select id="c-parti"></select>
+            <label for="c-depo">Depo</label>
+            <select id="c-depo"></select>
+            <label for="c-raf">Raf</label>
+            <select id="c-raf"></select>
+            <label for="c-miktar">Miktar</label>
+            <input type="text" id="c-miktar" inputmode="decimal">
+            <label for="c-neden">Çıkış nedeni</label>
+            <select id="c-neden">
+              <option value="">Neden seçiniz</option>
+              <option value="Satış/Sevkiyat">Satış/Sevkiyat</option>
+              <option value="SKT/İmha">SKT/İmha</option>
+              <option value="Hasar/Fire">Hasar/Fire</option>
+            </select>
+            <p id="c-mesaj" class="mesaj"></p>
+            <div id="c-ipucu"></div>
+            <div id="c-onay" class="onay-kutu" role="group" aria-labelledby="c-onay-baslik" tabindex="-1" hidden></div>
+            <button type="submit" class="btn-ana">Çıkışı kaydet</button>
+          </form>
+        </div>
+
+        <!-- TRANSFER TALEBİ -->
+        <div id="sekme-transfer" class="sekme">
+          <h2>Transfer talebi</h2>
+          <p class="soluk">Transfer, depo sorumlusu onaylayana kadar stoğu değiştirmez.</p>
+          <form id="t-form" novalidate autocomplete="off">
+            <label for="t-kod">Ürün kodu veya adı</label>
+            <input type="text" id="t-kod" autocapitalize="none" placeholder="Kodun veya adın bir kısmını yazın">
+            <label for="t-parti">Parti</label>
+            <select id="t-parti"></select>
+            <label for="t-kaynak">Kaynak depo</label>
+            <select id="t-kaynak"></select>
+            <label for="t-hedef">Hedef depo</label>
+            <select id="t-hedef"></select>
+            <label for="t-miktar">Miktar</label>
+            <input type="text" id="t-miktar" inputmode="decimal">
+            <p id="t-mesaj" class="mesaj"></p>
+            <button type="submit" class="btn-ana">Talep oluştur</button>
+          </form>
+          <div id="t-liste"></div>
+        </div>
+
+        <!-- STOK UYARILARI (genel ekrandaki uyarı kartlarından açılır) -->
+        <div id="sekme-uyari" class="sekme">
+          <h2>Stok uyarıları</h2>
+          <div id="u-icerik"></div>
+        </div>
+
+        <!-- GEÇMİŞ -->
+        <div id="sekme-gecmis" class="sekme">
+          <h2>Hareket geçmişi</h2>
+          <div id="h-hareketler"></div>
+          <h3>Engellenen işlemler</h3>
+          <div id="h-engellenen"></div>
+        </div>
+
+      </main>
+
+      <nav class="p-alt-nav">
+  <button type="button" data-sekme="ana" class="aktif">
+    <svg class="p-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+    </svg>
+    <span>Genel</span>
+  </button>
+
+  <button type="button" data-sekme="ara">
+    <svg class="p-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </svg>
+    <span>Ürün Ara</span>
+  </button>
+
+  <button type="button" data-sekme="giris">
+    <svg class="p-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"></path>
+      <path d="m7 10 5 5 5-5"></path>
+      <path d="M4 20h16"></path>
+    </svg>
+    <span>Giriş</span>
+  </button>
+
+  <button type="button" data-sekme="cikis">
+    <svg class="p-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15V3"></path>
+      <path d="m7 8 5-5 5 5"></path>
+      <path d="M4 20h16"></path>
+    </svg>
+    <span>Çıkış</span>
+  </button>
+
+  <button type="button" data-sekme="transfer">
+    <svg class="p-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 7h12l-3-3"></path>
+      <path d="M16 17H4l3 3"></path>
+    </svg>
+    <span>Transfer</span>
+  </button>
+</nav>
+    </section>
+
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="ortak.js"></script>
+  <script src="personel.js"></script>
+</body>
+</html>
