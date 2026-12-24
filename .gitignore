@@ -1,0 +1,12 @@
+# Anahtar ve baglanti bilgileri
+.env
+.env.*
+!.env.example
+supabase.js
+
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
