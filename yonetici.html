@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İşletme Yöneticisi Paneli</title>
+  <link rel="stylesheet" href="yonetici.css" />
+  <link rel="stylesheet" href="ortak.css" />
+</head>
+<body>
+  
+  <div class="y-telefon">
+<header class="y-ust">
+    <div>
+      <h1>İşletme Yöneticisi Paneli</h1>
+      <small id="y-kullanici"></small>
+    </div>
+    <button id="y-cikis" class="y-cikis">Çıkış</button>
+  </header>
+
+  <section id="y-ozet" class="y-ozet"></section>
+
+  <main class="y-icerik">
+    <section id="y-bolum-genel" class="y-bolum aktif">
+      <h2>Genel Bakış</h2>
+      <div id="y-genel"></div>
+    </section>
+
+    <section id="y-bolum-ara" class="y-bolum">
+      <h2>Ürün Arama ve Stok Durumu</h2>
+      <div class="y-ara-kutu">
+        <input id="y-ara-input" type="text" placeholder="Ürün kodu, adı veya barkod..." />
+        <button id="y-ara-temizle" type="button">Temizle</button>
+      </div>
+      <div id="y-ara-sonuc"></div>
+    </section>
+
+    <section id="y-bolum-rapor" class="y-bolum">
+      <h2>Stok Raporu ve Grafikler</h2>
+      <div class="y-grafik-kutu">
+        <h3>Ürün detayı</h3>
+        <label class="y-alan-ad" for="y-urun-sec">Ürün kodu veya adı</label>
+        <input id="y-urun-sec" class="y-alan" type="text" autocapitalize="none" placeholder="Kodun veya adın bir kısmını yazın" />
+        <div id="y-urun-detay"></div>
+      </div>
+      <div id="y-grafikler"></div>
+      <div id="y-rapor"></div>
+    </section>
+
+    <section id="y-bolum-kritik" class="y-bolum">
+      <h2>Kritik Stok ve SKT Uyarıları</h2>
+      <div id="y-kritik"></div>
+    </section>
+
+    <section id="y-bolum-hareket" class="y-bolum">
+      <h2>İşlem Geçmişi</h2>
+      <div id="y-hareket"></div>
+    </section>
+
+    <section id="y-bolum-transfer" class="y-bolum">
+      <h2>Transfer Talepleri Durumu</h2>
+      <div id="y-transfer"></div>
+    </section>
+  </main>
+  <nav class="y-alt-nav">
+    <button type="button" class="aktif" data-bolum="genel">
+      <svg class="y-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <span>Genel</span>
+    </button>
+
+    <button type="button" data-bolum="ara">
+      <svg class="y-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <span>Ürün Ara</span>
+    </button>
+
+    <button type="button" data-bolum="rapor">
+      <svg class="y-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"></path>
+        <path d="m7 14 4-4 3 3 5-6"></path>
+      </svg>
+      <span>Rapor/Grafik</span>
+    </button>
+
+    <button type="button" data-bolum="kritik">
+      <svg class="y-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </svg>
+      <span>Kritik/SKT</span>
+    </button>
+
+    <button type="button" data-bolum="hareket">
+      <svg class="y-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <path d="M14 2v6h6"></path>
+        <path d="M8 13h8"></path>
+        <path d="M8 17h5"></path>
+      </svg>
+      <span>Geçmiş</span>
+    </button>
+
+    <button type="button" data-bolum="transfer">
+      <svg class="y-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 7h12l-3-3"></path>
+        <path d="M16 17H4l3 3"></path>
+      </svg>
+      <span>Transfer</span>
+    </button>
+  </nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="ortak.js"></script>
+  <script src="yonetici.js"></script>
+</body>
+</html>
