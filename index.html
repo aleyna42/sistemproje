@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6e1639">
+  <title>Kozmetik Deposu - Giriş</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Masaüstünde telefon çerçevesi, telefonda tam ekran -->
+  <div class="telefon">
+
+    <!-- GİRİŞ EKRANI -->
+    <section id="giris-ekrani" class="ekran aktif giris-sahne">
+      <!-- Arka plan organik hareket katmanı -->
+      <div class="giris-akiskan-zemin" aria-hidden="true">
+        <span class="isik-kure kure-1"></span>
+        <span class="isik-kure kure-2"></span>
+        <span class="isik-kure kure-3"></span>
+      </div>
+
+      <div class="giris-kart">
+        <!-- Logo alanı: son aşamada eklenecek -->
+        <div id="giris-logo-alani" class="logo-yer-tutucu" aria-hidden="true">
+         <svg width="64" height="52" viewBox="0 0 120 96" fill="none" stroke="#4a1026" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Dış Dört Yönlü Yuvarlak & Köşeli Simetrik Çerçeve -->
+  <path d="M 44 10
+           A 16 11 0 0 1 76 10
+           L 96 10
+           L 96 34
+           A 14 14 0 0 1 96 62
+           L 96 86
+           L 76 86
+           A 16 11 0 0 1 44 86
+           L 24 86
+           L 24 62
+           A 14 14 0 0 1 24 34
+           L 24 10
+           Z" />
+
+  <!-- Merkez Dikey Eksen -->
+  <line x1="60" y1="22" x2="60" y2="74" stroke-width="2.2" />
+
+  <!-- Sol Taraf: Karşıya Bakan Üst & Alt Yaprak Formları -->
+  <path d="M 56 48 C 44 44 35 34 35 22 C 47 22 55 31 56 48 Z" />
+  <path d="M 53 45 C 47 40 43 34 42 28" stroke-width="1.8" />
+
+  <path d="M 56 48 C 44 52 35 62 35 74 C 47 74 55 65 56 48 Z" />
+  <path d="M 53 51 C 47 56 43 62 42 68" stroke-width="1.8" />
+
+  <!-- Sağ Taraf: Simetrik / Karşıya Bakan Üst & Alt Yaprak Formları -->
+  <path d="M 64 48 C 76 44 85 34 85 22 C 73 22 65 31 64 48 Z" />
+  <path d="M 67 45 C 73 40 77 34 78 28" stroke-width="1.8" />
+
+  <path d="M 64 48 C 76 52 85 62 85 74 C 73 74 65 65 64 48 Z" />
+  <path d="M 67 51 C 73 56 77 62 78 68" stroke-width="1.8" />
+</svg> 
+        </div>
+
+        <span class="giris-etiket">KOZMETİK DEPO SİSTEMİ</span>
+        <h1>Depo ve Stok Takip</h1>
+        <p class="alt-yazi">Lütfen hesabınızla giriş yapın</p>
+
+        <form id="giris-formu" novalidate autocomplete="off">
+          <div class="form-alan">
+            <label for="kullanici">E-posta</label>
+            <input
+              type="email"
+              id="kullanici"
+              placeholder="E-posta adresinizi girin"
+              autocomplete="username"
+              autocapitalize="none"
+              required
+            >
+          </div>
+
+          <div class="form-alan">
+            <label for="sifre">Şifre</label>
+            <input type="password" id="sifre" placeholder="Şifrenizi girin" autocomplete="off">
+            <label class="goster">
+              <input type="checkbox" id="sifre-goster"> Şifreyi göster
+            </label>
+          </div>
+
+          <p id="hata" class="hata" role="alert"></p>
+
+          <button type="submit" class="btn-ana">Giriş</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ROL EKRANI (giriş sonrası; içeriği app.js doldurur) -->
+    <section id="rol-ekrani" class="ekran">
+      <header class="ust-bar">
+        <div>
+          <strong id="rol-baslik"></strong>
+          <small id="rol-kullanici"></small>
+        </div>
+        <button id="cikis-btn" class="btn-cikis">Çıkış</button>
+      </header>
+      <main class="icerik">
+        <h2>Bu role açık işlemler</h2>
+        <ul id="rol-ozellikler" class="ozellik-listesi"></ul>
+      </main>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
